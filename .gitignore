@@ -1,0 +1,8 @@
+node_modules/
+web/dist/
+web/dist-single/
+desktop/dist/
+release/
+*.exe
+.DS_Store
+Thumbs.db
