@@ -4,5 +4,6 @@ web/dist-single/
 desktop/dist/
 release/
 *.exe
+!download/ByteOS-WinLab.exe
 .DS_Store
 Thumbs.db
