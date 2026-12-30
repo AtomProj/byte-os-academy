@@ -4,6 +4,7 @@
 
 import { sound } from '../core/sound.js';
 import { osState } from '../core/state.js';
+import { theme } from '../core/theme.js';
 
 const LOAD_STEPS = [10, 200, 1000, 10000, 100000];
 
@@ -167,14 +168,14 @@ export function mountScaleOps(container) {
   });
 
   function animate() {
+    const p = theme.getCanvasPalette();
     const m = calcMetrics();
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#090f16';
+    ctx.fillStyle = p.bg;
     ctx.fillRect(0, 0, w, h);
 
-    // Спавним частицы трафика пропорционально нагрузке
     const spawnChance = [0.06, 0.14, 0.28, 0.52, 0.85][loadIdx];
     if (Math.random() < spawnChance && particles.length < 75) {
       particles.push({
@@ -185,61 +186,57 @@ export function mountScaleOps(container) {
       });
     }
 
-    // Блоки архитектуры
     const nodes = [
-      { x: 38, y: 88, label: `${m.users >= 1000 ? (m.users / 1000) + 'K' : m.users}`, sub: 'Юзеры', col: '#38bdf8' },
-      { x: 230, y: 88, label: upgrades.loadBalancer ? 'LB + Caddy' : 'Caddy :443', sub: upgrades.s3Cdn ? '+ S3 CDN' : 'Proxy', col: '#2dd4bf' },
-      { x: 455, y: 58, label: upgrades.loadBalancer ? '4× API Nodes' : '1× FastAPI', sub: 'Бэкенд', col: m.errors > 20 && !upgrades.loadBalancer ? '#fb7185' : '#22c55e' },
-      { x: 455, y: 126, label: upgrades.redisQueue ? 'Redis + AI' : 'ИИ в потоке', sub: upgrades.redisQueue ? 'Очередь' : 'Тормоз!', col: m.users >= 1000 && !upgrades.redisQueue ? '#fb7185' : '#f59e0b' },
-      { x: 720, y: 88, label: upgrades.readReplicas ? 'PG Master+2R' : '1× Postgres', sub: 'pgvector', col: m.users >= 100000 && !upgrades.readReplicas ? '#fb7185' : '#2dd4bf' },
+      { x: 64, y: 88, label: `${m.users >= 1000 ? (m.users / 1000) + 'K' : m.users}`, sub: 'Юзеры', col: p.sky },
+      { x: 245, y: 88, label: upgrades.loadBalancer ? 'LB + Caddy' : 'Caddy :443', sub: upgrades.s3Cdn ? '+ S3 CDN' : 'Proxy', col: p.accent },
+      { x: 470, y: 56, label: upgrades.loadBalancer ? '4× API Nodes' : '1× FastAPI', sub: 'Бэкенд', col: m.errors > 20 && !upgrades.loadBalancer ? p.err : p.ok },
+      { x: 470, y: 124, label: upgrades.redisQueue ? 'Redis + AI' : 'ИИ в потоке', sub: upgrades.redisQueue ? 'Очередь' : 'Тормоз!', col: m.users >= 1000 && !upgrades.redisQueue ? p.err : p.amber },
+      { x: 740, y: 88, label: upgrades.readReplicas ? 'PG Master+2R' : '1× Postgres', sub: 'pgvector', col: m.users >= 100000 && !upgrades.readReplicas ? p.err : p.accent },
     ];
 
-    // Связи
-    ctx.strokeStyle = 'rgba(158, 178, 199, 0.22)';
+    ctx.strokeStyle = p.line;
     ctx.lineWidth = 2;
     [
       [0, 1], [1, 2], [1, 3], [2, 4], [3, 4],
     ].forEach(([a, b]) => {
       ctx.beginPath();
-      ctx.moveTo(nodes[a].x + 50, nodes[a].y);
-      ctx.lineTo(nodes[b].x - 50, nodes[b].y);
+      ctx.moveTo(nodes[a].x + 56, nodes[a].y);
+      ctx.lineTo(nodes[b].x - 56, nodes[b].y);
       ctx.stroke();
     });
 
-    // Частицы
     for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.x += p.vx;
-      if (p.failed && p.x > 420) {
-        ctx.fillStyle = '#fb7185';
+      const pt = particles[i];
+      pt.x += pt.vx;
+      if (pt.failed && pt.x > 430) {
+        ctx.fillStyle = p.err;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2);
         ctx.fill();
-        if (p.x > 490) particles.splice(i, 1);
+        if (pt.x > 505) particles.splice(i, 1);
       } else {
-        ctx.fillStyle = '#2dd4bf';
+        ctx.fillStyle = p.accent;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+        ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
         ctx.fill();
-        if (p.x > 730) particles.splice(i, 1);
+        if (pt.x > 745) particles.splice(i, 1);
       }
     }
 
-    // Рисуем блоки поверх частиц
     for (const n of nodes) {
-      ctx.fillStyle = '#131d29';
+      ctx.fillStyle = p.nodeBg;
       ctx.strokeStyle = n.col;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.roundRect(n.x - 56, n.y - 24, 112, 48, 9);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#edf4fb';
+      ctx.fillStyle = p.text;
       ctx.font = '600 12px "Segoe UI", system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(n.label, n.x, n.y - 2);
-      ctx.fillStyle = '#9eb2c7';
+      ctx.fillStyle = p.muted;
       ctx.font = '10.5px Consolas, monospace';
       ctx.fillText(n.sub, n.x, n.y + 14);
     }

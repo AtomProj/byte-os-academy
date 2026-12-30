@@ -28,27 +28,28 @@ export class WindowManager {
     sound.openWindow();
 
     const rect = this.desktopLayer.getBoundingClientRect();
-    const isNarrow = rect.width < 860;
-    const hasWideDesktop = rect.width >= 1220;
+    const isNarrow = rect.width < 880;
+    const hasUltraWide = rect.width >= 1360;
+    const hasWideDesktop = rect.width >= 1180;
 
-    // Оставляем место слева для ярлыков (132px) и справа для Наставника SunAi (346px)
-    const leftSafe = hasWideDesktop ? 136 : 16;
-    const rightReserve = hasWideDesktop ? 354 : 16;
-    const maxSafeW = Math.max(460, rect.width - leftSafe - rightReserve);
+    // Оставляем место слева для 2 столбцов ярлыков (246px) и справа для Наставника SunAi (342px)
+    const leftSafe = hasUltraWide ? 248 : hasWideDesktop ? 136 : 16;
+    const rightReserve = hasWideDesktop ? 344 : 16;
+    const maxSafeW = Math.max(520, rect.width - leftSafe - rightReserve);
 
     const defaultW = isNarrow
       ? rect.width - 16
-      : Math.min(appDef.width || 900, maxSafeW);
-    const defaultH = Math.min(appDef.height || 660, Math.max(360, rect.height - 28));
+      : Math.min(appDef.width || 940, maxSafeW);
+    const defaultH = Math.min(appDef.height || 700, Math.max(420, rect.height - 24));
 
-    const offset = (this.cascadeIndex % 4) * 16;
+    const offset = (this.cascadeIndex % 4) * 14;
     this.cascadeIndex += 1;
 
     const maxStartX = Math.max(leftSafe, rect.width - rightReserve - defaultW);
     const startX = isNarrow ? 8 : Math.min(maxStartX, leftSafe + offset);
     const startY = isNarrow
       ? 8
-      : Math.max(12, Math.min(rect.height - defaultH - 12, 16 + offset));
+      : Math.max(10, Math.min(rect.height - defaultH - 10, 12 + offset));
 
     const winEl = document.createElement('section');
     winEl.className = 'os-window';

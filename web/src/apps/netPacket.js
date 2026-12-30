@@ -5,6 +5,7 @@
 
 import { sound } from '../core/sound.js';
 import { osState } from '../core/state.js';
+import { theme } from '../core/theme.js';
 
 const PRESETS = {
   get_filter: {
@@ -381,27 +382,25 @@ export function mountNetPacket(container) {
   });
 
   function drawCanvas() {
+    const p = theme.getCanvasPalette();
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Фон
-    ctx.fillStyle = '#090f16';
+    ctx.fillStyle = p.bg;
     ctx.fillRect(0, 0, w, h);
 
     const padX = 56;
     const stepX = (w - padX * 2) / (STAGES.length - 1);
     const midY = 82;
 
-    // Линия маршрута
-    ctx.strokeStyle = 'rgba(158, 178, 199, 0.25)';
+    ctx.strokeStyle = p.line;
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(padX, midY);
     ctx.lineTo(w - padX, midY);
     ctx.stroke();
 
-    // Узлы
     STAGES.forEach((st, i) => {
       const x = padX + i * stepX;
       const reached = animState.active
@@ -411,8 +410,8 @@ export function mountNetPacket(container) {
         : false;
       const isStopError = animState.active && animState.returning && i === animState.stopAt && animState.status >= 400;
 
-      ctx.fillStyle = isStopError ? '#4c1421' : reached ? '#123138' : '#141d28';
-      ctx.strokeStyle = isStopError ? '#fb7185' : reached ? '#2dd4bf' : 'rgba(214, 230, 245, 0.22)';
+      ctx.fillStyle = isStopError ? p.nodeErrBg : reached ? p.nodeActiveBg : p.nodeBg;
+      ctx.strokeStyle = isStopError ? p.err : reached ? p.accent : p.border;
       ctx.lineWidth = 2;
 
       ctx.beginPath();
@@ -420,27 +419,27 @@ export function mountNetPacket(container) {
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#edf4fb';
+      ctx.fillStyle = p.text;
       ctx.font = '600 12px "Segoe UI", system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(st.name, x, midY - 3);
 
-      ctx.fillStyle = '#8fa6bd';
+      ctx.fillStyle = p.muted;
       ctx.font = '11px Consolas, monospace';
       ctx.fillText(st.sub, x, midY + 14);
     });
 
-    // Летящий пакет
     if (animState.active) {
       const px = padX + animState.progress * stepX;
       const py = animState.returning ? midY + 46 : midY - 46;
+      const statusCol = animState.status < 300 ? p.ok : animState.status < 500 ? p.amber : p.err;
 
-      ctx.fillStyle = animState.returning ? animState.color : '#f59e0b';
+      ctx.fillStyle = animState.returning ? statusCol : p.amber;
       ctx.beginPath();
       ctx.roundRect(px - 34, py - 13, 68, 26, 6);
       ctx.fill();
 
-      ctx.fillStyle = '#061116';
+      ctx.fillStyle = p.pillInk;
       ctx.font = '700 11px Consolas, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(animState.returning ? `← ${animState.status}` : 'PKT →', px, py + 4);
@@ -449,8 +448,7 @@ export function mountNetPacket(container) {
 
   function runAnimation(stopAt, status) {
     if (animFrame) cancelAnimationFrame(animFrame);
-    const color = status < 300 ? '#22c55e' : status < 500 ? '#f59e0b' : '#fb7185';
-    animState = { active: true, progress: 0, stopAt, status, color, returning: false };
+    animState = { active: true, progress: 0, stopAt, status, returning: false };
 
     const tick = () => {
       if (!animState.returning) {
@@ -483,7 +481,7 @@ export function mountNetPacket(container) {
     osState.bumpPacket(10);
 
     const res = evaluateRequest(method, path, authMode, body);
-    const headerLines = [`Host: neuromorphia.ru`, `User-Agent: ByteOS-Oscilloscope/1.0`];
+    const headerLines = [`Host: neuromorphia.ru`, `User-Agent: ByteOS-Oscilloscope/2.0`];
     if (authMode === 'wrong') headerLines.push('X-Admin-Key: wrong-key');
     if (authMode === 'valid') headerLines.push('X-Admin-Key: sunai-secret');
     if (body) headerLines.push('Content-Type: application/json');
@@ -494,7 +492,7 @@ export function mountNetPacket(container) {
       `HTTP/1.1 ${res.status} ${res.text}\r\n` +
       `server: uvicorn\r\n` +
       `content-type: application/json\r\n` +
-      `x-mini-server: ByteOS-Step2\r\n\r\n` +
+      `x-mini-server: ByteOS-v2\r\n\r\n` +
       resJsonStr;
 
     let liveTag = '';
@@ -519,9 +517,11 @@ export function mountNetPacket(container) {
     renderXray();
   });
 
+  const unsubTheme = theme.subscribe(() => drawCanvas());
   drawCanvas();
   renderXray();
   return () => {
     if (animFrame) cancelAnimationFrame(animFrame);
+    unsubTheme();
   };
 }

@@ -1,49 +1,67 @@
 /* ==========================================================================
-   ByteOS // WinLab Academy — Windows-Inspired Engineering OS Design System
-   Следует принципам Modern Web Guidance (color-scheme, scrollbar-color,
-   native <dialog>, :focus-visible, forced-colors, prefers-reduced-motion).
+   ByteOS // WinLab Academy v2.0 — Светлая (по умолчанию) и Тёмная темы
+   Дизайн-система Windows 11 Daylight Mica & Obsidian Slate.
+   Следует Modern Web Guidance: color-scheme, scrollbar-color, native <dialog>,
+   :focus-visible, forced-colors, prefers-reduced-motion, WCAG AA/AAA контраст.
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
 
-  /* Поверхности (обсидиан + графит с тактильной глубиной, без фиолетового) */
-  --bg-deep: #0a0f15;
-  --surface-win: rgba(18, 25, 34, 0.94);
-  --surface-win-inactive: rgba(16, 22, 30, 0.88);
-  --surface-panel: #151e2a;
-  --surface-panel-alt: #1b2635;
-  --surface-input: #0d141d;
-  --surface-code: #0a1017;
-  --surface-taskbar: rgba(13, 19, 27, 0.86);
+  /* Светлая тема по умолчанию (Daylight Mica) */
+  --bg-deep: #e8eff6;
+  --surface-win: rgba(252, 254, 255, 0.95);
+  --surface-win-inactive: rgba(244, 248, 252, 0.90);
+  --surface-titlebar: rgba(238, 244, 250, 0.92);
+  --surface-panel: #f4f8fc;
+  --surface-panel-alt: #e8f0f8;
+  --surface-card: #ffffff;
+  --surface-input: #ffffff;
+  --surface-code: #eef3f9;
+  --surface-taskbar: rgba(246, 250, 254, 0.88);
+  --surface-widget: rgba(252, 254, 255, 0.90);
+  --surface-start: rgba(250, 253, 255, 0.97);
+  --surface-toast: rgba(255, 255, 255, 0.98);
+  --surface-boot: #edf3f9;
 
   /* Границы */
-  --border-subtle: rgba(214, 230, 245, 0.11);
-  --border-strong: rgba(214, 230, 245, 0.22);
-  --border-focus: #2dd4bf;
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --border-focus: #0d9488;
 
-  /* Типографика (высокий контраст WCAG AA/AAA) */
-  --text-main: #edf4fb;
-  --text-muted: #9eb2c7;
-  --text-dim: #73889e;
+  /* Типографика (высокий контраст >= 7:1) */
+  --text-main: #0f172a;
+  --text-muted: #425469;
+  --text-dim: #5c7088;
+  --text-code: #132235;
+  --desktop-label-color: #0f172a;
+  --desktop-label-shadow: 0 1px 6px rgba(255, 255, 255, 0.95), 0 0 2px rgba(255, 255, 255, 0.95);
+  --icon-glyph-bg: linear-gradient(145deg, #ffffff, #e6eff8);
 
-  /* Семантические акценты */
-  --accent: #2dd4bf;
-  --accent-solid: #14b8a6;
-  --accent-ink: #03191a;
-  --sky: #38bdf8;
-  --amber: #f59e0b;
-  --amber-soft: rgba(245, 158, 11, 0.14);
-  --ok: #22c55e;
-  --ok-soft: rgba(34, 197, 94, 0.14);
-  --err: #fb7185;
-  --err-soft: rgba(251, 113, 133, 0.15);
+  /* Семантические акценты (теплый тил + небесный + янтарь, без фиолетового) */
+  --accent: #0f766e;
+  --accent-solid: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(13, 148, 136, 0.12);
+  --sky: #0284c7;
+  --sky-soft: rgba(2, 132, 199, 0.10);
+  --amber: #b45309;
+  --amber-bright: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.13);
+  --ok: #15803d;
+  --ok-soft: rgba(22, 163, 74, 0.12);
+  --err: #be123c;
+  --err-soft: rgba(225, 29, 72, 0.11);
+
+  --shadow-win: 0 20px 48px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.08);
+  --shadow-win-active: 0 26px 64px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.10);
 
   /* Скроллбар */
-  --scrollbar-thumb: #3f5368;
-  --scrollbar-track: #101720;
+  --scrollbar-thumb: #9fb2c7;
+  --scrollbar-track: #e9f0f7;
 
-  /* Шрифты (100% локальные системные — работают в РФ и офлайн) */
+  /* Шрифты (100% системные — работают офлайн и в РФ) */
   --font-ui: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
   --font-mono: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', Consolas, ui-monospace, monospace;
 
@@ -54,6 +72,65 @@
 
   accent-color: var(--accent-solid);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Тёмная тема (Obsidian Slate) */
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-deep: #0a0f15;
+  --surface-win: rgba(18, 25, 34, 0.95);
+  --surface-win-inactive: rgba(15, 21, 29, 0.89);
+  --surface-titlebar: rgba(11, 16, 23, 0.85);
+  --surface-panel: #151f2b;
+  --surface-panel-alt: #1d2a3a;
+  --surface-card: #121a24;
+  --surface-input: #0d141d;
+  --surface-code: #0a1017;
+  --surface-taskbar: rgba(13, 19, 27, 0.88);
+  --surface-widget: rgba(16, 23, 32, 0.88);
+  --surface-start: rgba(17, 24, 34, 0.97);
+  --surface-toast: rgba(16, 24, 34, 0.97);
+  --surface-boot: #080d13;
+
+  --border-subtle: rgba(214, 230, 245, 0.12);
+  --border-strong: rgba(214, 230, 245, 0.24);
+  --border-focus: #2dd4bf;
+
+  --text-main: #edf4fb;
+  --text-muted: #a3b8cd;
+  --text-dim: #7f95ac;
+  --text-code: #d6e7f5;
+  --desktop-label-color: #edf4fb;
+  --desktop-label-shadow: 0 1px 5px rgba(0, 0, 0, 0.92);
+  --icon-glyph-bg: linear-gradient(145deg, #1d2a3a, #101722);
+
+  --accent: #2dd4bf;
+  --accent-solid: #14b8a6;
+  --accent-hover: #2dd4bf;
+  --accent-ink: #03191a;
+  --accent-soft: rgba(45, 212, 191, 0.15);
+  --sky: #38bdf8;
+  --sky-soft: rgba(56, 189, 248, 0.12);
+  --amber: #fbbf24;
+  --amber-bright: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.15);
+  --ok: #4ade80;
+  --ok-soft: rgba(34, 197, 94, 0.15);
+  --err: #fb7185;
+  --err-soft: rgba(251, 113, 133, 0.16);
+
+  --shadow-win: 0 22px 54px rgba(0, 0, 0, 0.56);
+  --shadow-win-active: 0 28px 70px rgba(0, 0, 0, 0.72);
+
+  --scrollbar-thumb: #3f5368;
+  --scrollbar-track: #101720;
 }
 
 *,
@@ -73,20 +150,34 @@ body,
   background: var(--bg-deep);
   color: var(--text-main);
   font-family: var(--font-ui);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 14.5px;
+  line-height: 1.58;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Доступный фокус */
-:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-panel-alt);
+  color: var(--accent);
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--border-focus);
   outline-offset: 2px;
 }
 
 /* Скроллбары */
 .win-body,
-.start-menu-list,
+.start-menu-grid,
 .code-box,
 .scroll-area {
   scrollbar-width: thin;
@@ -95,7 +186,6 @@ body,
 
 @supports not (scrollbar-color: auto) {
   .win-body,
-  .start-menu-list,
   .code-box,
   .scroll-area {
     scrollbar-width: auto;
@@ -140,19 +230,19 @@ body,
   position: relative;
   flex: 1;
   overflow: hidden;
-  padding: 16px;
+  padding: 14px;
 }
 
-/* Сетка иконок рабочего стола (слева, как в Windows) */
+/* 2 аккуратных столбца иконок слева (помещаются все 15 приложений без обрезания!) */
 .desktop-icons {
   position: relative;
   z-index: 2;
   display: grid;
   grid-auto-flow: column;
-  grid-template-rows: repeat(auto-fill, 78px);
+  grid-template-rows: repeat(auto-fill, 80px);
   grid-auto-columns: 112px;
-  gap: 4px 8px;
-  height: calc(100% - 6px);
+  gap: 4px 6px;
+  height: calc(100% - 4px);
   width: fit-content;
   align-content: start;
 }
@@ -167,9 +257,10 @@ body,
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--text-main);
+  color: var(--desktop-label-color);
   font-family: inherit;
   font-size: 11.5px;
+  font-weight: 600;
   line-height: 1.2;
   text-align: center;
   cursor: pointer;
@@ -177,8 +268,8 @@ body,
 }
 
 .desktop-icon:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
 }
 
 .desktop-icon:active {
@@ -186,8 +277,8 @@ body,
 }
 
 .desktop-icon.is-mission-target {
-  background: rgba(45, 212, 191, 0.12);
-  border-color: rgba(45, 212, 191, 0.42);
+  background: var(--accent-soft);
+  border-color: var(--accent-solid);
 }
 
 .desktop-icon-glyph {
@@ -197,30 +288,30 @@ body,
   display: grid;
   place-items: center;
   font-size: 19px;
-  background: linear-gradient(145deg, #1d2a3a, #101722);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42);
+  background: var(--icon-glyph-bg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
 }
 
 .desktop-icon-label {
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  text-shadow: var(--desktop-label-shadow);
   word-break: normal;
   overflow-wrap: break-word;
 }
 
-/* Виджет Наставника SunAi (правый верхний угол рабочего стола) */
+/* Виджет Наставника SunAi (правый верхний угол) */
 .mentor-widget {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: 14px;
   z-index: 4;
-  width: min(326px, calc(100% - 32px));
-  background: rgba(16, 23, 32, 0.84);
-  backdrop-filter: blur(18px);
+  width: min(318px, calc(100% - 28px));
+  background: var(--surface-widget);
+  backdrop-filter: blur(20px);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 14px 16px;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
+  padding: 13px 15px;
+  box-shadow: var(--shadow-win);
   user-select: text;
 }
 
@@ -238,7 +329,7 @@ body,
 .mentor-title-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-width: 0;
 }
 
@@ -254,9 +345,9 @@ body,
   font-family: var(--font-mono);
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(45, 212, 191, 0.14);
+  background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid rgba(45, 212, 191, 0.3);
+  border: 1px solid var(--border-subtle);
   white-space: nowrap;
 }
 
@@ -269,13 +360,13 @@ body,
 .mentor-progress-track {
   height: 6px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--border-subtle);
   overflow: hidden;
 }
 
 .mentor-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-solid), var(--amber));
+  background: linear-gradient(90deg, var(--accent-solid), var(--amber-bright));
   transition: width 0.35s ease;
 }
 
@@ -292,19 +383,21 @@ body,
   font-size: 11px;
   font-family: var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--amber);
+  font-weight: 700;
 }
 
 .mentor-mission-name {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .mentor-mission-goal {
   margin: 0;
   font-size: 12.5px;
   color: var(--text-muted);
+  line-height: 1.45;
 }
 
 .mentor-actions {
@@ -333,17 +426,17 @@ body,
   backdrop-filter: blur(22px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56);
+  box-shadow: var(--shadow-win);
   overflow: hidden;
   user-select: text;
-  min-width: 320px;
-  min-height: 280px;
+  min-width: 340px;
+  min-height: 300px;
 }
 
 .os-window.is-active {
   background: var(--surface-win);
   border-color: var(--border-strong);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--shadow-win-active);
 }
 
 .os-window.is-maximized {
@@ -363,9 +456,9 @@ body,
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  height: 40px;
+  height: 42px;
   padding: 0 8px 0 14px;
-  background: rgba(11, 16, 23, 0.78);
+  background: var(--surface-titlebar);
   border-bottom: 1px solid var(--border-subtle);
   cursor: grab;
   user-select: none;
@@ -389,8 +482,8 @@ body,
 }
 
 .win-title-text {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -402,7 +495,7 @@ body,
   color: var(--text-dim);
   padding: 1px 6px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-panel-alt);
 }
 
 .win-controls {
@@ -427,7 +520,7 @@ body,
 }
 
 .win-ctrl-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--surface-panel-alt);
   color: var(--text-main);
 }
 
@@ -439,7 +532,7 @@ body,
 .win-body {
   flex: 1;
   overflow: auto;
-  padding: 16px 18px 20px;
+  padding: 16px 20px 24px;
 }
 
 .win-resize-handle {
@@ -449,11 +542,11 @@ body,
   width: 16px;
   height: 16px;
   cursor: nwse-resize;
-  background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0.18) 62%, transparent 62%, transparent 74%, rgba(255, 255, 255, 0.18) 74%);
+  background: linear-gradient(135deg, transparent 50%, var(--border-strong) 50%, var(--border-strong) 62%, transparent 62%, transparent 74%, var(--border-strong) 74%);
 }
 
 /* ==========================================================================
-   ПАНЕЛЬ ЗАДАЧ (Windows Taskbar) И МЕНЮ «ПУСК»
+   ПАНЕЛЬ ЗАДАЧ (Taskbar) И МЕНЮ «ПУСК»
    ========================================================================== */
 
 .os-taskbar {
@@ -494,9 +587,9 @@ body,
   padding: 0 12px;
   border-radius: 8px;
   border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-card);
   color: var(--text-main);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 13px;
   cursor: pointer;
   transition: background-color 0.14s ease, border-color 0.14s ease;
@@ -504,8 +597,8 @@ body,
 
 .start-btn:hover,
 .start-btn[aria-expanded='true'] {
-  background: rgba(45, 212, 191, 0.16);
-  border-color: rgba(45, 212, 191, 0.45);
+  background: var(--accent-soft);
+  border-color: var(--accent-solid);
 }
 
 .win-logo-grid {
@@ -518,59 +611,59 @@ body,
   width: 6px;
   height: 6px;
   border-radius: 1px;
-  background: var(--accent);
+  background: var(--accent-solid);
 }
-
 .win-logo-grid span:nth-child(2) { background: var(--sky); }
-.win-logo-grid span:nth-child(3) { background: var(--amber); }
+.win-logo-grid span:nth-child(3) { background: var(--amber-bright); }
 
 .tb-win-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: 36px;
-  max-width: 190px;
+  max-width: 195px;
   padding: 0 11px;
   border-radius: 8px;
   border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-panel);
   color: var(--text-muted);
   font-size: 12.5px;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   position: relative;
 }
 
 .tb-win-btn:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--surface-panel-alt);
   color: var(--text-main);
 }
 
 .tb-win-btn.is-active {
-  background: rgba(255, 255, 255, 0.11);
-  border-color: var(--border-subtle);
+  background: var(--surface-card);
+  border-color: var(--border-strong);
   color: var(--text-main);
 }
 
 .tb-win-btn.is-active::after {
   content: '';
   position: absolute;
-  left: 25%;
-  right: 25%;
+  left: 24%;
+  right: 24%;
   bottom: 2px;
   height: 2.5px;
   border-radius: 2px;
-  background: var(--accent);
+  background: var(--accent-solid);
 }
 
 .tb-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   height: 32px;
   padding: 0 10px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-panel);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -581,15 +674,18 @@ body,
 .tb-pill-btn {
   cursor: pointer;
   color: var(--text-main);
+  font-weight: 600;
 }
 
 .tb-pill-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--surface-panel-alt);
+  border-color: var(--border-strong);
 }
 
 .tb-clock {
   text-align: right;
   font-size: 11.5px;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--text-main);
   padding: 0 6px;
@@ -598,6 +694,7 @@ body,
 
 .tb-clock-date {
   color: var(--text-muted);
+  font-weight: 500;
   font-size: 10.5px;
 }
 
@@ -607,15 +704,15 @@ body,
   left: 12px;
   bottom: calc(var(--taskbar-h) + 10px);
   z-index: 950;
-  width: min(520px, calc(100% - 24px));
-  max-height: min(620px, calc(100% - 80px));
+  width: min(620px, calc(100% - 24px));
+  max-height: min(640px, calc(100% - 80px));
   display: flex;
   flex-direction: column;
-  background: rgba(17, 24, 34, 0.96);
+  background: var(--surface-start);
   backdrop-filter: blur(26px);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  box-shadow: var(--shadow-win-active);
   padding: 16px;
   gap: 12px;
 }
@@ -644,7 +741,7 @@ body,
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px;
+  padding: 9px 10px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   background: var(--surface-panel);
@@ -656,28 +753,302 @@ body,
 
 .start-app-item:hover {
   background: var(--surface-panel-alt);
-  border-color: rgba(45, 212, 191, 0.45);
+  border-color: var(--accent-solid);
 }
 
 .start-app-icon {
-  font-size: 20px;
+  font-size: 19px;
   width: 34px;
   height: 34px;
   display: grid;
   place-items: center;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
   flex-shrink: 0;
 }
 
 .start-app-title {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 13px;
 }
 
 .start-app-sub {
   font-size: 11.5px;
   color: var(--text-muted);
+}
+
+/* ==========================================================================
+   4-ЭТАПНЫЙ ОБУЧАЮЩИЙ ДВИЖОК (LabGuide: Хронология -> Термины -> Цепочка -> Практика)
+   ========================================================================== */
+
+.lab-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lab-mode-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lab-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lab-mode-btn {
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-panel);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.lab-mode-btn:hover {
+  background: var(--surface-panel-alt);
+  color: var(--text-main);
+}
+
+.lab-mode-btn.is-active {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: var(--accent-ink);
+}
+
+.lab-learn-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.guide-stage {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guide-stage-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.guide-stage-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-main);
+}
+
+.guide-intro {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.62;
+}
+
+/* Хронология (Timeline) */
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.timeline-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  text-align: center;
+}
+
+.timeline-content strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 3px;
+  color: var(--text-main);
+}
+
+.timeline-content p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* Карточки терминов */
+.terms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.term-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.term-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.term-name {
+  font-size: 14.5px;
+  color: var(--text-main);
+}
+
+.term-plain {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.term-meta {
+  display: grid;
+  gap: 5px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+/* Цепочка взаимодействия */
+.chain-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.chain-node {
+  flex: 1;
+  min-width: 175px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chain-node.is-current {
+  border: 2px solid var(--accent-solid);
+  background: var(--accent-soft);
+}
+
+.chain-step-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.chain-node-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.chain-node-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.chain-arrow {
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.guide-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-solid);
+}
+
+/* План действий внутри вкладки «Практика» */
+.practice-brief {
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background: var(--amber-soft);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.practice-brief summary {
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+.practice-steps-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-main);
 }
 
 /* ==========================================================================
@@ -721,6 +1092,7 @@ body,
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .tabs-bar {
@@ -736,8 +1108,9 @@ body,
   padding: 7px 13px;
   border-radius: 8px;
   border: 1px solid var(--border-subtle);
-  background: var(--surface-panel);
+  background: var(--surface-card);
   color: var(--text-muted);
+  font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -749,8 +1122,8 @@ body,
 }
 
 .tab-btn.is-active {
-  background: rgba(45, 212, 191, 0.16);
-  border-color: rgba(45, 212, 191, 0.5);
+  background: var(--accent-soft);
+  border-color: var(--accent-solid);
   color: var(--accent);
 }
 
@@ -763,7 +1136,7 @@ body,
   padding: 7px 13px;
   border-radius: 8px;
   border: 1px solid var(--border-strong);
-  background: var(--surface-panel-alt);
+  background: var(--surface-card);
   color: var(--text-main);
   font-family: inherit;
   font-size: 13px;
@@ -773,7 +1146,7 @@ body,
 }
 
 .btn:hover {
-  background: #243347;
+  background: var(--surface-panel-alt);
 }
 
 .btn:active {
@@ -782,32 +1155,24 @@ body,
 
 .btn-primary {
   background: var(--accent-solid);
-  border-color: var(--accent);
+  border-color: var(--accent-solid);
   color: var(--accent-ink);
 }
 
 .btn-primary:hover {
-  background: var(--accent);
+  background: var(--accent-hover);
 }
 
 .btn-amber {
-  background: rgba(245, 158, 11, 0.18);
-  border-color: rgba(245, 158, 11, 0.5);
-  color: #fde68a;
-}
-
-.btn-amber:hover {
-  background: rgba(245, 158, 11, 0.28);
+  background: var(--amber-soft);
+  border-color: rgba(217, 119, 6, 0.45);
+  color: var(--amber);
 }
 
 .btn-danger {
-  background: rgba(251, 113, 133, 0.16);
-  border-color: rgba(251, 113, 133, 0.45);
-  color: #fecdd3;
-}
-
-.btn-danger:hover {
-  background: rgba(251, 113, 133, 0.28);
+  background: var(--err-soft);
+  border-color: rgba(225, 29, 72, 0.42);
+  color: var(--err);
 }
 
 .btn-sm {
@@ -856,41 +1221,42 @@ body,
 
 .code-box {
   margin: 0;
-  padding: 11px 12px;
+  padding: 11px 13px;
   border-radius: 8px;
   background: var(--surface-code);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.55;
-  color: #d6e7f5;
+  font-size: 12.2px;
+  line-height: 1.58;
+  color: var(--text-code);
   overflow: auto;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .callout {
-  padding: 10px 12px;
+  padding: 11px 13px;
   border-radius: 8px;
   border: 1px solid var(--border-subtle);
-  background: rgba(56, 189, 248, 0.09);
-  font-size: 13px;
+  background: var(--sky-soft);
+  font-size: 13.2px;
   color: var(--text-main);
+  line-height: 1.55;
 }
 
 .callout-ok {
   background: var(--ok-soft);
-  border-color: rgba(34, 197, 94, 0.4);
+  border-color: rgba(22, 163, 74, 0.38);
 }
 
 .callout-warn {
   background: var(--amber-soft);
-  border-color: rgba(245, 158, 11, 0.42);
+  border-color: rgba(217, 119, 6, 0.4);
 }
 
 .callout-err {
   background: var(--err-soft);
-  border-color: rgba(251, 113, 133, 0.45);
+  border-color: rgba(225, 29, 72, 0.4);
 }
 
 .badge {
@@ -901,15 +1267,15 @@ body,
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 11.5px;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.08);
+  font-weight: 700;
+  background: var(--surface-panel-alt);
   color: var(--text-main);
 }
 
-.badge-ok { background: var(--ok-soft); color: #86efac; }
-.badge-warn { background: var(--amber-soft); color: #fde68a; }
-.badge-err { background: var(--err-soft); color: #fda4af; }
-.badge-accent { background: rgba(45, 212, 191, 0.16); color: var(--accent); }
+.badge-ok { background: var(--ok-soft); color: var(--ok); }
+.badge-warn { background: var(--amber-soft); color: var(--amber); }
+.badge-err { background: var(--err-soft); color: var(--err); }
+.badge-accent { background: var(--accent-soft); color: var(--accent); }
 
 .canvas-frame {
   width: 100%;
@@ -922,7 +1288,7 @@ body,
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12.5px;
+  font-size: 12.8px;
 }
 
 .data-table th,
@@ -934,17 +1300,17 @@ body,
 
 .data-table th {
   color: var(--text-muted);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 11.5px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .data-table tr.is-flash td {
-  background: rgba(45, 212, 191, 0.16);
+  background: var(--accent-soft);
 }
 
-/* Биты и транзисторы (Шаг 1: BitAtom) */
+/* Биты и транзисторы (BitAtom) */
 .bits-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -959,7 +1325,7 @@ body,
   padding: 10px 4px;
   border-radius: 10px;
   border: 1px solid var(--border-strong);
-  background: var(--surface-input);
+  background: var(--surface-card);
   color: var(--text-muted);
   font-family: var(--font-mono);
   cursor: pointer;
@@ -967,27 +1333,16 @@ body,
 }
 
 .bit-switch.is-one {
-  background: rgba(45, 212, 191, 0.18);
-  border-color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-solid);
   color: var(--text-main);
 }
 
-.bit-val {
-  font-size: 20px;
-  font-weight: 700;
-}
+.bit-val { font-size: 20px; font-weight: 700; }
+.bit-weight { font-size: 10.5px; color: var(--text-dim); }
+.bit-volt { font-size: 10.5px; color: var(--amber); font-weight: 600; }
 
-.bit-weight {
-  font-size: 10.5px;
-  color: var(--text-dim);
-}
-
-.bit-volt {
-  font-size: 10.5px;
-  color: var(--amber);
-}
-
-/* Тост уведомление (как Windows Toast Notification) */
+/* Тост-уведомления */
 .toast-stack {
   position: fixed;
   right: 16px;
@@ -996,17 +1351,17 @@ body,
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 360px;
+  max-width: 380px;
   pointer-events: none;
 }
 
 .os-toast {
   pointer-events: auto;
-  background: rgba(16, 24, 34, 0.96);
-  border: 1px solid rgba(45, 212, 191, 0.5);
+  background: var(--surface-toast);
+  border: 1px solid var(--accent-solid);
   border-radius: var(--radius-md);
   padding: 12px 14px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-win);
   display: grid;
   gap: 4px;
   animation: toast-in 0.22s ease;
@@ -1017,17 +1372,17 @@ body,
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Нативные модальные окна <dialog> (по Modern Web Guidance) */
+/* Нативные модальные окна <dialog> */
 dialog.os-dialog {
-  max-width: min(680px, calc(100vw - 28px));
+  max-width: min(740px, calc(100vw - 28px));
   max-height: calc(100vh - 48px);
   width: 100%;
   padding: 0;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  background: var(--surface-panel);
+  background: var(--surface-card);
   color: var(--text-main);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+  box-shadow: var(--shadow-win-active);
   overflow: hidden;
 }
 
@@ -1041,7 +1396,7 @@ dialog.os-dialog:modal {
 }
 
 dialog.os-dialog::backdrop {
-  background: rgba(5, 9, 14, 0.72);
+  background: rgba(15, 23, 42, 0.52);
   backdrop-filter: blur(6px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -1056,10 +1411,7 @@ dialog.os-dialog::backdrop {
   gap: 10px;
 }
 
-.dialog-head h1 {
-  margin: 0;
-  font-size: 17px;
-}
+.dialog-head h1 { margin: 0; font-size: 17px; }
 
 .dialog-body {
   padding: 16px 18px;
@@ -1076,12 +1428,12 @@ dialog.os-dialog::backdrop {
   gap: 8px;
 }
 
-/* Экран загрузки ОС (быстрый, 0.7с, отключается при reduced-motion) */
+/* Загрузка ОС */
 .boot-overlay {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: #080d13;
+  background: var(--surface-boot);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1090,10 +1442,7 @@ dialog.os-dialog::backdrop {
   transition: opacity 0.35s ease;
 }
 
-.boot-overlay.is-hidden {
-  opacity: 0;
-  pointer-events: none;
-}
+.boot-overlay.is-hidden { opacity: 0; pointer-events: none; }
 
 .boot-logo {
   display: grid;
@@ -1101,51 +1450,51 @@ dialog.os-dialog::backdrop {
   gap: 6px;
 }
 
-.boot-logo span {
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
-  background: var(--accent);
-}
+.boot-logo span { width: 22px; height: 22px; border-radius: 5px; background: var(--accent-solid); }
 .boot-logo span:nth-child(2) { background: var(--sky); }
-.boot-logo span:nth-child(3) { background: var(--amber); }
-.boot-logo span:nth-child(4) { background: #1e293b; border: 2px solid var(--accent); }
+.boot-logo span:nth-child(3) { background: var(--amber-bright); }
+.boot-logo span:nth-child(4) { background: var(--surface-panel-alt); border: 2px solid var(--accent-solid); }
 
 .boot-bar {
   width: 220px;
   height: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--border-subtle);
   overflow: hidden;
 }
 
 .boot-bar-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--amber));
+  background: linear-gradient(90deg, var(--accent-solid), var(--amber-bright));
   transition: width 0.55s ease;
 }
 
-/* Адаптивность для узких экранов */
-@media (max-width: 820px) {
+@media (max-width: 860px) {
   .app-grid-2,
-  .app-grid-3 {
+  .app-grid-3,
+  .terms-grid {
+    grid-template-columns: 1fr;
+  }
+  .timeline-item {
     grid-template-columns: 1fr;
   }
   .bits-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .chain-flow {
+    flex-direction: column;
+  }
+  .chain-arrow {
+    transform: rotate(90deg);
   }
   .mentor-widget {
     width: calc(100% - 24px);
     left: 12px;
     right: 12px;
   }
-  .tb-hide-sm {
-    display: none;
-  }
-  .start-menu-grid {
-    grid-template-columns: 1fr;
-  }
+  .tb-hide-sm { display: none; }
+  .start-menu-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1160,6 +1509,7 @@ dialog.os-dialog::backdrop {
 @media (forced-colors: active) {
   .os-window,
   .panel,
+  .term-card,
   .desktop-icon:hover,
   .btn {
     border: 1px solid CanvasText;

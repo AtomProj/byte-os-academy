@@ -19,7 +19,7 @@ jobs:
         with:
           go-version: '1.24'
 
-      - name: Build ByteOS Web UI
+      - name: Build ByteOS v2.0 Web UI
         working-directory: web
         run: |
           npm ci
@@ -32,17 +32,17 @@ jobs:
           if (Test-Path desktop/dist) { Remove-Item -Recurse -Force desktop/dist }
           Copy-Item -Recurse web/dist desktop/dist
 
-      - name: Build ByteOS-WinLab.exe
+      - name: Build ByteOS-WinLab-v2.exe
         working-directory: desktop
         run: |
           New-Item -ItemType Directory -Force -Path ..\release | Out-Null
-          go build -trimpath -ldflags="-s -w -H=windowsgui" -o ..\release\ByteOS-WinLab.exe .
-          Copy-Item ..\web\dist-single\index.html ..\release\ByteOS-WinLab.html
+          go build -trimpath -ldflags="-s -w -H=windowsgui" -o ..\release\ByteOS-WinLab-v2.exe .
+          Copy-Item ..\web\dist-single\index.html ..\release\ByteOS-WinLab-v2.html
 
       - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ByteOS-WinLab-Windows
+          name: ByteOS-WinLab-v2-Windows
           path: |
-            release/ByteOS-WinLab.exe
-            release/ByteOS-WinLab.html
+            release/ByteOS-WinLab-v2.exe
+            release/ByteOS-WinLab-v2.html

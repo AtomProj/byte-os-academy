@@ -140,9 +140,12 @@ class OSKernelState {
 
   setMissionFlag(flagName) {
     this.missionFlags[flagName] = true;
-    // Проверяем составные миссии автоматически
+    // Проверяем составные миссии автоматически (14 миссий v2.0)
     if (this.missionFlags.bitFlipped && this.missionFlags.ramWiped) {
       this.completeMission('m1_bit_ram');
+    }
+    if (this.missionFlags.netDnsOk && this.missionFlags.netTlsChecked) {
+      this.completeMission('m_net_dns_tls');
     }
     if (this.missionFlags.got401 && this.missionFlags.got403) {
       this.completeMission('m2_http_xray');
@@ -159,8 +162,17 @@ class OSKernelState {
     if (this.missionFlags.wsRaceRan && this.missionFlags.redisChatSent) {
       this.completeMission('m7_ws_redis');
     }
+    if (this.missionFlags.chainSigned && this.missionFlags.chainTampered) {
+      this.completeMission('m_crypto_chain');
+    }
+    if (this.missionFlags.gitEnvBlocked && this.missionFlags.gitCiRan) {
+      this.completeMission('m_git_cicd');
+    }
     if (this.missionFlags.dockerStarted && this.missionFlags.firewallTested) {
       this.completeMission('m9_docker_caddy');
+    }
+    if (this.missionFlags.vpsStepsDone && this.missionFlags.rfChecklistDone) {
+      this.completeMission('m_linux_vps');
     }
   }
 

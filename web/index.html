@@ -3,10 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="description" content="ByteOS // WinLab Academy — интерактивная операционная система-тренажёр на Windows: от 1 бита и байта до HTTP, API, WebSocket, MCP, Docker, PostgreSQL/pgvector RAG и масштабирования." />
-  <title>ByteOS // WinLab Academy — От байтика до облака</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c1219'/%3E%3Crect x='4' y='4' width='11' height='11' rx='2' fill='%232dd4bf'/%3E%3Crect x='17' y='4' width='11' height='11' rx='2' fill='%2338bdf8'/%3E%3Crect x='4' y='17' width='11' height='11' rx='2' fill='%23f59e0b'/%3E%3Crect x='17' y='17' width='11' height='11' rx='2' fill='%231e293b' stroke='%232dd4bf' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('byteos_theme');
+        var scheme = (saved === 'dark' || saved === 'light' || saved === 'light dark') ? saved : 'light';
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute('content', scheme);
+        document.documentElement.dataset.theme = scheme === 'dark' ? 'dark' : (scheme === 'light' ? 'light' : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <meta name="description" content="ByteOS // WinLab Academy v2.0 — интерактивная Windows-энциклопедия и тренажёр: хронология, словарь 80+ терминов, цепочки взаимодействия и 14 лабораторий от 1 бита до облака и ИИ-агентов." />
+  <title>ByteOS // WinLab Academy v2.0 — От байтика до облака</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23eef4fa' stroke='%230d9488' stroke-width='1.5'/%3E%3Crect x='5' y='5' width='10' height='10' rx='2' fill='%230d9488'/%3E%3Crect x='17' y='5' width='10' height='10' rx='2' fill='%230284c7'/%3E%3Crect x='5' y='17' width='10' height='10' rx='2' fill='%23d97706'/%3E%3Crect x='17' y='17' width='10' height='10' rx='2' fill='%231e293b'/%3E%3C/svg%3E" />
 </head>
 <body>
   <div id="os-root"></div>

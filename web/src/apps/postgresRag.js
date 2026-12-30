@@ -4,17 +4,18 @@
 
 import { sound } from '../core/sound.js';
 import { osState } from '../core/state.js';
+import { theme } from '../core/theme.js';
 
 // База знаний мини-экосистемы Neuromorphia с 2D-координатами смысла
 const VECTOR_NODES = [
-  { id: 'n1', title: 'Творческий прорыв и выход из тупика', x: 0.85, y: 0.78, tags: ['творч', 'тупик', 'вдохнов', 'идея', 'музык', 'креатив'], text: 'Закон Эхо-Моста: смена контекста и парадоксальный вопрос снимают творческий блок за 10 минут.' },
-  { id: 'n2', title: 'Процедурный синтез WebAudio и лупы', x: 0.74, y: 0.62, tags: ['музык', 'звук', 'аудио', 'трек', 'синтез', 'творч'], text: 'Базовый слой музыки генерируется в браузере (WebAudio, 0 ₽), а AI-треки идут через очередь Redis.' },
-  { id: 'n3', title: 'Баллистика Worms и квантовые порталы A⇄B', x: 0.16, y: 0.82, tags: ['worms', 'вормс', 'портал', 'выстрел', 'артиллер', 'синапс', 'игра'], text: 'В Synapse Wars снаряд через портал A⇄B получает +20% урона и меняет траекторию ветра.' },
-  { id: 'n4', title: 'Тактика ботов и цепной резонанс', x: 0.28, y: 0.66, tags: ['бот', 'тактик', 'урон', 'матч', 'побед', 'игра'], text: 'Каждый ход матча пишется в TurnLog — это готовый датасет для обучения умных ботов.' },
-  { id: 'n5', title: 'Защита JWT, HttpOnly-куки и .env', x: 0.20, y: 0.18, tags: ['парол', 'jwt', 'куки', 'безопас', 'взлом', 'защит', 'хэш'], text: 'Пароли хранятся только как Argon2-хэши, а сессия живёт в HttpOnly-куке с подписью из .env.' },
-  { id: 'n6', title: 'Изоляция PostgreSQL в приватной сети Docker', x: 0.36, y: 0.26, tags: ['docker', 'докер', 'порт', 'баз', 'защит', 'сервер', 'vps'], text: 'Порт 5432 закрыт от интернета: наружу торчит только Caddy :443.' },
-  { id: 'n7', title: 'Криптоцепочка NeuroChain (Ed25519 + SHA-256)', x: 0.76, y: 0.20, tags: ['блокчейн', 'крипт', 'хеш', 'подпис', 'консенс', 'цепочк'], text: 'NeuroChain запечатывает заслуги консенсусом 3/3 внутри PostgreSQL без комиссий за газ.' },
-  { id: 'n8', title: 'Оптимизация квот Claude Opus и Orchestrator', x: 0.56, y: 0.48, tags: ['агент', 'opus', 'лимит', 'квот', 'mcp', 'ии', 'контекст'], text: 'Режим Orchestrator отдаёт планирование Opus, а рутину — Gemini Helium, экономя квоту в разы.' },
+  { id: 'n1', short: 'Творч. прорыв', title: 'Творческий прорыв и выход из тупика', x: 0.92, y: 0.90, tags: ['творч', 'тупик', 'вдохнов', 'идея', 'музык', 'креатив'], text: 'Закон Эхо-Моста: смена контекста и парадоксальный вопрос снимают творческий блок за 10 минут.' },
+  { id: 'n2', short: 'WebAudio лупы', title: 'Процедурный синтез WebAudio и лупы', x: 0.86, y: 0.68, tags: ['музык', 'звук', 'аудио', 'трек', 'синтез', 'творч'], text: 'Базовый слой музыки генерируется в браузере (WebAudio, 0 ₽), а AI-треки идут через очередь Redis.' },
+  { id: 'n3', short: 'Worms порталы', title: 'Баллистика Worms и квантовые порталы A⇄B', x: 0.08, y: 0.90, tags: ['worms', 'вормс', 'портал', 'выстрел', 'артиллер', 'синапс', 'игра'], text: 'В Synapse Wars снаряд через портал A⇄B получает +20% урона и меняет траекторию ветра.' },
+  { id: 'n4', short: 'Тактика ботов', title: 'Тактика ботов и цепной резонанс', x: 0.16, y: 0.68, tags: ['бот', 'тактик', 'урон', 'матч', 'побед', 'игра'], text: 'Каждый ход матча пишется в TurnLog — это готовый датасет для обучения умных ботов.' },
+  { id: 'n5', short: 'JWT и .env', title: 'Защита JWT, HttpOnly-куки и .env', x: 0.10, y: 0.10, tags: ['парол', 'jwt', 'куки', 'безопас', 'взлом', 'защит', 'хэш'], text: 'Пароли хранятся только как Argon2-хэши, а сессия живёт в HttpOnly-куке с подписью из .env.' },
+  { id: 'n6', short: 'Docker сеть', title: 'Изоляция PostgreSQL в сети Docker', x: 0.22, y: 0.32, tags: ['docker', 'докер', 'порт', 'баз', 'защит', 'сервер', 'vps'], text: 'Порт 5432 закрыт от интернета: наружу торчит только Caddy :443.' },
+  { id: 'n7', short: 'NeuroChain', title: 'Криптоцепочка NeuroChain (Ed25519)', x: 0.90, y: 0.14, tags: ['блокчейн', 'крипт', 'хеш', 'подпис', 'консенс', 'цепочк'], text: 'NeuroChain запечатывает заслуги консенсусом 3/3 внутри PostgreSQL без комиссий за газ.' },
+  { id: 'n8', short: 'Opus & Агенты', title: 'Квоты Claude Opus и Orchestrator', x: 0.66, y: 0.46, tags: ['агент', 'opus', 'лимит', 'квот', 'mcp', 'ии', 'контекст'], text: 'Режим Orchestrator отдаёт планирование Opus, а рутину — Gemini Helium, экономя квоту в разы.' },
 ];
 
 function embedQuery(text) {
@@ -145,7 +146,7 @@ export function mountPostgresRag(container) {
             <span>🌌 2D-Карта смыслов <code>pgvector</code></span>
             <span class="badge badge-accent">Резонанс + Парадокс</span>
           </h3>
-          <canvas id="pg-vec-canvas" class="canvas-frame" width="440" height="290"></canvas>
+          <canvas id="pg-vec-canvas" class="canvas-frame" width="460" height="310"></canvas>
         </div>
 
         <div class="panel">
@@ -280,15 +281,15 @@ export function mountPostgresRag(container) {
   const ragOut = container.querySelector('#pg-rag-output');
 
   function drawVectorMap() {
+    const p = theme.getCanvasPalette();
     const w = vecCanvas.width;
     const h = vecCanvas.height;
     vctx.clearRect(0, 0, w, h);
-    vctx.fillStyle = '#090f16';
+    vctx.fillStyle = p.bg;
     vctx.fillRect(0, 0, w, h);
 
-    // Оси смыслов (подписаны, без сетки-фона)
-    vctx.strokeStyle = 'rgba(158,178,199,0.2)';
-    vctx.lineWidth = 1;
+    vctx.strokeStyle = p.line;
+    vctx.lineWidth = 1.2;
     vctx.beginPath();
     vctx.moveTo(24, h - 22);
     vctx.lineTo(w - 16, h - 22);
@@ -296,39 +297,40 @@ export function mountPostgresRag(container) {
     vctx.lineTo(24, 16);
     vctx.stroke();
 
-    vctx.fillStyle = '#73889e';
+    vctx.fillStyle = p.dim;
     vctx.font = '10.5px Consolas, monospace';
+    vctx.textAlign = 'left';
     vctx.fillText('← Инфраструктура / Код          Творчество / ИИ →', 42, h - 7);
 
-    // Если есть активный запрос — рисуем связи Резонанс (зелёный) и Парадокс (янтарь)
     if (queryPoint && rankedNodes.length) {
       const qx = 32 + queryPoint.x * (w - 64);
       const qy = h - 34 - queryPoint.y * (h - 62);
 
-      // Радар-кольцо
-      vctx.strokeStyle = 'rgba(45, 212, 191, 0.25)';
+      vctx.strokeStyle = p.accent;
+      vctx.globalAlpha = 0.35;
       vctx.lineWidth = 1.5;
       vctx.beginPath();
-      vctx.arc(qx, qy, 78, 0, Math.PI * 2);
+      vctx.arc(qx, qy, 76, 0, Math.PI * 2);
       vctx.stroke();
+      vctx.globalAlpha = 1;
 
-      // Топ-2 ближайших (Резонанс)
       for (const item of rankedNodes.slice(0, 2)) {
         const nx = 32 + item.node.x * (w - 64);
         const ny = h - 34 - item.node.y * (h - 62);
-        vctx.strokeStyle = '#22c55e';
-        vctx.lineWidth = 2;
+        vctx.strokeStyle = p.ok;
+        vctx.lineWidth = 2.2;
         vctx.beginPath();
         vctx.moveTo(qx, qy);
         vctx.lineTo(nx, ny);
         vctx.stroke();
       }
-      // Самый далёкий (Парадокс)
+
       const far = rankedNodes[rankedNodes.length - 1];
       const fx = 32 + far.node.x * (w - 64);
       const fy = h - 34 - far.node.y * (h - 62);
-      vctx.strokeStyle = 'rgba(245, 158, 11, 0.65)';
+      vctx.strokeStyle = p.amber;
       vctx.setLineDash([5, 5]);
+      vctx.lineWidth = 1.8;
       vctx.beginPath();
       vctx.moveTo(qx, qy);
       vctx.lineTo(fx, fy);
@@ -336,33 +338,30 @@ export function mountPostgresRag(container) {
       vctx.setLineDash([]);
     }
 
-    // Узлы базы знаний
     for (const node of VECTOR_NODES) {
       const nx = 32 + node.x * (w - 64);
       const ny = h - 34 - node.y * (h - 62);
       const isTop = rankedNodes.slice(0, 2).some((r) => r.node.id === node.id);
       const isFar = rankedNodes.length && rankedNodes[rankedNodes.length - 1].node.id === node.id;
 
-      vctx.fillStyle = isTop ? '#22c55e' : isFar ? '#f59e0b' : '#38bdf8';
+      vctx.fillStyle = isTop ? p.ok : isFar ? p.amber : p.sky;
       vctx.beginPath();
       vctx.arc(nx, ny, isTop ? 7 : 5, 0, Math.PI * 2);
       vctx.fill();
 
-      vctx.fillStyle = isTop ? '#bbf7d0' : '#c6d6e6';
-      vctx.font = '10.5px "Segoe UI", system-ui, sans-serif';
+      vctx.fillStyle = isTop ? p.ok : p.text;
+      vctx.font = isTop ? '600 11px "Segoe UI", system-ui, sans-serif' : '11px "Segoe UI", system-ui, sans-serif';
       const alignRight = nx > w * 0.52;
       vctx.textAlign = alignRight ? 'right' : 'left';
-      const shortLabel = node.title.length > 22 ? node.title.slice(0, 21) + '…' : node.title;
-      vctx.fillText(shortLabel, nx + (alignRight ? -9 : 9), ny + 4);
+      vctx.fillText(node.short || node.title, nx + (alignRight ? -10 : 10), ny + 4);
     }
 
-    // Точка запроса пользователя
     if (queryPoint) {
       const qx = 32 + queryPoint.x * (w - 64);
       const qy = h - 34 - queryPoint.y * (h - 62);
-      vctx.fillStyle = '#2dd4bf';
-      vctx.strokeStyle = '#ffffff';
-      vctx.lineWidth = 2;
+      vctx.fillStyle = p.accent;
+      vctx.strokeStyle = p.nodeBg;
+      vctx.lineWidth = 2.5;
       vctx.beginPath();
       vctx.arc(qx, qy, 8, 0, Math.PI * 2);
       vctx.fill();
@@ -416,8 +415,12 @@ export function mountPostgresRag(container) {
   const unsub = osState.subscribe((topic) => {
     if (topic === 'db-change') renderTables();
   });
+  const unsubTheme = theme.subscribe(() => drawVectorMap());
 
   renderTables();
   drawVectorMap();
-  return () => unsub();
+  return () => {
+    unsub();
+    unsubTheme();
+  };
 }

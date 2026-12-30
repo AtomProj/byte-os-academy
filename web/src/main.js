@@ -1,132 +1,202 @@
-// ByteOS // WinLab Academy — Главная точка входа эмулятора Windows
+// ByteOS // WinLab Academy v2.0 — Главная точка входа эмулятора Windows
+// 15 приложений (13 полноценных 4-этапных лабораторий + Энциклопедия + Терминал),
+// Светлая тема Daylight Mica по умолчанию + мгновенное переключение на Тёмную тему.
+
 import './styles/os.css';
 
-import { WALLPAPER_DATA_URI } from './core/wallpaper.js';
 import { sound } from './core/sound.js';
 import { osState } from './core/state.js';
+import { theme } from './core/theme.js';
+import { mountGuidedLab } from './core/labGuide.js';
 import { WindowManager } from './core/windowManager.js';
 import { MISSIONS } from './data/missions.js';
+import { LAB_GUIDES } from './data/labGuides.js';
+import { GLOSSARY } from './data/glossary.js';
 
 import { mountBitAtom } from './apps/bitAtom.js';
-import { mountBrowserDevtools } from './apps/browserDevtools.js';
+import { mountNetCore } from './apps/netCore.js';
 import { mountNetPacket } from './apps/netPacket.js';
-import { mountSocketRedis } from './apps/socketRedis.js';
+import { mountBrowserDevtools } from './apps/browserDevtools.js';
 import { mountPostgresRag } from './apps/postgresRag.js';
-import { mountAgentMcp } from './apps/agentMcp.js';
-import { mountDockerShip } from './apps/dockerShip.js';
 import { mountSecVault } from './apps/secVault.js';
+import { mountSocketRedis } from './apps/socketRedis.js';
+import { mountCryptoChain } from './apps/cryptoChain.js';
+import { mountAgentMcp } from './apps/agentMcp.js';
+import { mountGitFlow } from './apps/gitFlow.js';
+import { mountDockerShip } from './apps/dockerShip.js';
+import { mountLinuxVps } from './apps/linuxVps.js';
 import { mountScaleOps } from './apps/scaleOps.js';
+import { mountEncyclopedia } from './apps/encyclopedia.js';
 import { mountTerminalApp } from './apps/terminalApp.js';
+
+function guided(id, rawMount) {
+  return (bodyEl, ctxApi) => mountGuidedLab(bodyEl, LAB_GUIDES[id], rawMount, ctxApi);
+}
 
 const APPS = [
   {
     id: 'bitAtom',
-    title: 'Атом-Лаборатория',
-    shortTitle: 'Байт и RAM',
+    title: '1. Атом-Лаборатория (Бит, RAM, CPU)',
+    shortTitle: '1. Байт и RAM',
     exe: 'BitAtom.exe',
     icon: '⚡',
-    sub: 'Биты, байты UTF-8, RAM vs SSD, CPU',
-    width: 900,
-    height: 610,
-    mount: mountBitAtom,
+    sub: 'Биты 0/1, UTF-8, RAM vs SSD, такты CPU',
+    width: 960,
+    height: 700,
+    mount: guided('bitAtom', mountBitAtom),
+  },
+  {
+    id: 'netCore',
+    title: '2. Фундамент Сети (DNS, TCP, TLS)',
+    shortTitle: '2. DNS / TLS',
+    exe: 'NetCore.exe',
+    icon: '🌍',
+    sub: 'DNS → IP, TCP Handshake, HTTPS шифрование',
+    width: 960,
+    height: 700,
+    mount: guided('netCore', mountNetCore),
   },
   {
     id: 'netPacket',
-    title: 'Сетевой Осциллограф',
-    shortTitle: 'HTTP / API',
+    title: '3. Сетевой Осциллограф (HTTP & API)',
+    shortTitle: '3. HTTP / API',
     exe: 'NetPacket.exe',
     icon: '📡',
-    sub: 'HTTP, API, статусы и 4-уровневый X-Ray',
-    width: 960,
-    height: 650,
-    mount: mountNetPacket,
+    sub: 'REST API, FastAPI, Pydantic, 401/403, X-Ray',
+    width: 980,
+    height: 710,
+    mount: guided('netPacket', mountNetPacket),
   },
   {
     id: 'browserDevtools',
-    title: 'Браузер + DevTools',
-    shortTitle: 'Браузер F12',
+    title: '4. Браузер, DOM, CORS и F12',
+    shortTitle: '4. Браузер F12',
     exe: 'CyberChrome.exe',
     icon: '🌐',
-    sub: 'fetch(), CORS и F12-утечка ключей',
-    width: 950,
-    height: 640,
-    mount: mountBrowserDevtools,
+    sub: 'DOM, SPA fetch(), CORS и защита ключей',
+    width: 960,
+    height: 700,
+    mount: guided('browserDevtools', mountBrowserDevtools),
   },
   {
     id: 'postgresRag',
-    title: 'База Данных + RAG',
-    shortTitle: 'Postgres & RAG',
+    title: '5. PostgreSQL, pgvector и RAG',
+    shortTitle: '5. Postgres RAG',
     exe: 'PostgresRAG.exe',
     icon: '🗄️',
-    sub: 'PostgreSQL, Foreign Key, Транзакции, pgvector',
+    sub: 'Foreign Key, ACID-транзакции, B-Tree, векторы',
     width: 980,
-    height: 660,
-    mount: mountPostgresRag,
+    height: 710,
+    mount: guided('postgresRag', mountPostgresRag),
   },
   {
     id: 'secVault',
-    title: 'Кибер-Щит',
-    shortTitle: 'Безопасность',
+    title: '6. Кибер-Щит (Хэши, JWT, Атаки)',
+    shortTitle: '6. Кибер-Щит',
     exe: 'SecVault.exe',
     icon: '🛡️',
-    sub: 'Хэши SHA-256, JWT, SQLi, XSS, Rate Limit',
-    width: 960,
-    height: 650,
-    mount: mountSecVault,
+    sub: 'SHA-256, HttpOnly JWT, SQLi, XSS, Rate Limit',
+    width: 980,
+    height: 710,
+    mount: guided('secVault', mountSecVault),
   },
   {
     id: 'socketRedis',
-    title: 'Реалтайм-Студия',
-    shortTitle: 'WS & Redis',
+    title: '7. Реалтайм: WebSocket, Redis и S3',
+    shortTitle: '7. WS & Redis',
     exe: 'SocketRedis.exe',
     icon: '📻',
-    sub: 'WebSocket vs Polling, Redis Pub/Sub и TTL',
-    width: 960,
-    height: 640,
-    mount: mountSocketRedis,
+    sub: 'WebSocket vs Polling, Pub/Sub, TTL, очередь ИИ',
+    width: 980,
+    height: 720,
+    mount: guided('socketRedis', mountSocketRedis),
+  },
+  {
+    id: 'cryptoChain',
+    title: '8. Криптография и NeuroChain',
+    shortTitle: '8. NeuroChain',
+    exe: 'CryptoChain.exe',
+    icon: '⛓️',
+    sub: 'Хэш-цепочка SHA-256, Ed25519, консенсус 3/3',
+    width: 980,
+    height: 700,
+    mount: guided('cryptoChain', mountCryptoChain),
   },
   {
     id: 'agentMcp',
-    title: 'Агентная Лаборатория MCP',
-    shortTitle: 'ИИ & MCP',
+    title: '9. ИИ-Агенты, MCP и Квоты Opus',
+    shortTitle: '9. ИИ & MCP',
     exe: 'AgentMCP.exe',
     icon: '🤖',
-    sub: 'ReAct, JSON-RPC MCP, контекст и квоты Opus',
-    width: 960,
-    height: 640,
-    mount: mountAgentMcp,
+    sub: 'ReAct, JSON-RPC MCP, контекст и Orchestrator',
+    width: 980,
+    height: 710,
+    mount: guided('agentMcp', mountAgentMcp),
+  },
+  {
+    id: 'gitFlow',
+    title: '10. Git, GitHub, Ветки и CI/CD',
+    shortTitle: '10. Git & CI/CD',
+    exe: 'GitFlow.exe',
+    icon: '🌿',
+    sub: '.gitignore, ветки, PR, робот GitHub Actions',
+    width: 980,
+    height: 700,
+    mount: guided('gitFlow', mountGitFlow),
   },
   {
     id: 'dockerShip',
-    title: 'Докер-Порт',
-    shortTitle: 'Docker & Caddy',
+    title: '11. Docker-Порт и Caddy HTTPS',
+    shortTitle: '11. Docker',
     exe: 'DockerShip.exe',
     icon: '🐳',
     sub: 'Dockerfile, docker-compose, приватная сеть',
-    width: 960,
-    height: 640,
-    mount: mountDockerShip,
+    width: 980,
+    height: 710,
+    mount: guided('dockerShip', mountDockerShip),
+  },
+  {
+    id: 'linuxVps',
+    title: '12. Linux, VPS, UFW и Запуск в РФ',
+    shortTitle: '12. Linux VPS',
+    exe: 'LinuxVps.exe',
+    icon: '🐧',
+    sub: 'SSH-ключи, UFW, бэкапы pg_dump, РФ без VPN',
+    width: 980,
+    height: 710,
+    mount: guided('linuxVps', mountLinuxVps),
   },
   {
     id: 'scaleOps',
-    title: 'Масштабирование & Облако',
-    shortTitle: 'Масштаб 100K',
+    title: '13. Масштабирование: 10 → 100 000',
+    shortTitle: '13. Масштаб',
     exe: 'ScaleOps.exe',
     icon: '📈',
-    sub: 'От 10 до 100 000 онлайн + бюджет VPS в ₽',
-    width: 960,
-    height: 650,
-    mount: mountScaleOps,
+    sub: 'Узкие места, LB, S3 CDN, Read Replicas и ₽',
+    width: 980,
+    height: 710,
+    mount: guided('scaleOps', mountScaleOps),
+  },
+  {
+    id: 'encyclopedia',
+    title: `Словарь и Энциклопедия (${GLOSSARY.length} терминов)`,
+    shortTitle: '📖 Словарь',
+    exe: 'Encyclopedia.exe',
+    icon: '📖',
+    sub: 'Поиск по всем терминам, аналогиям и связям',
+    width: 980,
+    height: 700,
+    mount: mountEncyclopedia,
   },
   {
     id: 'terminalApp',
-    title: 'Терминал Хакера',
-    shortTitle: 'Терминал',
+    title: 'Терминал Хакера (CLI)',
+    shortTitle: '💻 Терминал',
     exe: 'Terminal.exe',
     icon: '💻',
-    sub: 'Живой CLI: nslookup, curl, psql, docker, mcp',
-    width: 820,
-    height: 540,
+    sub: 'explain, nslookup, curl, psql, git, ufw, docker',
+    width: 860,
+    height: 580,
     mount: mountTerminalApp,
   },
 ];
@@ -135,18 +205,20 @@ const APP_BY_ID = Object.fromEntries(APPS.map((a) => [a.id, a]));
 
 function initOS() {
   const root = document.getElementById('os-root');
+  const totalM = MISSIONS.length;
+
   root.innerHTML = `
     <div class="boot-overlay" id="boot-overlay" aria-hidden="true">
       <div class="boot-logo"><span></span><span></span><span></span><span></span></div>
-      <div style="font-size:16px;font-weight:700;letter-spacing:0.04em">ByteOS // WinLab Academy</div>
-      <div style="font-size:12px;color:var(--text-muted);font-family:var(--font-mono)">Загрузка кремниевого ядра и лабораторий...</div>
+      <div style="font-size:17px;font-weight:800;letter-spacing:0.03em">ByteOS // WinLab Academy v2.0</div>
+      <div style="font-size:12.5px;color:var(--text-muted);font-family:var(--font-mono)">Загрузка 13 структурированных лабораторий и Энциклопедии...</div>
       <div class="boot-bar"><div class="boot-bar-fill" id="boot-bar-fill"></div></div>
     </div>
 
     <div class="os-shell" id="os-shell">
       <main class="os-desktop" id="os-desktop">
         <h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">
-          ByteOS WinLab Academy — интерактивный рабочий стол Windows для изучения веб-технологий и ИИ-агентов
+          ByteOS WinLab Academy v2.0 — интерактивный рабочий стол Windows для глубокого изучения веб-технологий и ИИ-агентов
         </h1>
 
         <nav class="desktop-icons" id="desktop-icons" aria-label="Ярлыки приложений рабочего стола"></nav>
@@ -156,15 +228,15 @@ function initOS() {
             <div class="mentor-title-wrap">
               <span aria-hidden="true">🧭</span>
               <h2 class="mentor-title">Наставник SunAi</h2>
-              <span class="mentor-badge" id="mw-progress-pill">0 / 10</span>
+              <span class="mentor-badge" id="mw-progress-pill">0 / ${totalM}</span>
             </div>
             <button type="button" class="btn btn-sm" id="mw-toggle-btn" aria-expanded="true" aria-label="Свернуть или развернуть панель миссий">Свернуть</button>
           </div>
           <div class="mentor-body" id="mw-body">
             <div>
               <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
-                <span id="mw-rank-label" style="color:var(--accent);font-weight:600">01 · Искра Кремния</span>
-                <span id="mw-xp-label" style="font-family:var(--font-mono);color:var(--amber)">0 XP</span>
+                <span id="mw-rank-label" style="color:var(--accent);font-weight:700">01 · Искра Кремния</span>
+                <span id="mw-xp-label" style="font-family:var(--font-mono);color:var(--amber);font-weight:700">0 XP</span>
               </div>
               <div class="mentor-progress-track">
                 <div class="mentor-progress-fill" id="mw-progress-fill" style="width:0%"></div>
@@ -174,8 +246,9 @@ function initOS() {
             <div class="mentor-mission-card" id="mw-mission-card"></div>
 
             <div class="mentor-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="mw-open-target">▶ Открыть лабораторию</button>
-              <button type="button" class="btn btn-sm" id="mw-open-map">🗺️ Все 10 миссий</button>
+              <button type="button" class="btn btn-primary btn-sm" id="mw-open-target">▶ Открыть модуль</button>
+              <button type="button" class="btn btn-sm" id="mw-open-map">🗺️ Все ${totalM} миссий</button>
+              <button type="button" class="btn btn-sm" id="mw-open-dict">📖 Словарь</button>
             </div>
           </div>
         </aside>
@@ -187,15 +260,15 @@ function initOS() {
       <section class="start-menu" id="start-menu" hidden aria-label="Меню Пуск ByteOS">
         <div class="start-menu-header">
           <div>
-            <div style="font-weight:700;font-size:15px">ByteOS // WinLab Academy</div>
-            <div style="font-size:12px;color:var(--text-muted)">От 1 бита до 100 000 пользователей и ИИ-агентов</div>
+            <div style="font-weight:800;font-size:15px">ByteOS // WinLab Academy v2.0</div>
+            <div style="font-size:12px;color:var(--text-muted)">13 лабораторий (Хронология → Термины → Цепочка → Действие) + Словарь</div>
           </div>
           <span class="badge badge-accent" id="sm-engine-badge">Web Engine</span>
         </div>
         <div class="start-menu-grid" id="start-menu-grid"></div>
         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted)">
-          <span>Все 10 модулей работают 100% офлайн</span>
-          <button type="button" class="btn btn-sm" id="sm-open-map">🗺️ Кампания</button>
+          <span>Все 15 приложений работают 100% офлайн</span>
+          <button type="button" class="btn btn-sm" id="sm-open-map">🗺️ Кампания (${totalM})</button>
         </div>
       </section>
 
@@ -206,13 +279,15 @@ function initOS() {
             <span class="win-logo-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
             <span>Пуск</span>
           </button>
+          <button type="button" class="tb-pill tb-pill-btn" id="tb-dict-btn" title="Открыть полный словарь терминов">📖 Словарь</button>
         </div>
 
         <div class="taskbar-center" id="taskbar-windows" role="group" aria-label="Открытые окна"></div>
 
         <div class="taskbar-right">
           <span class="tb-pill tb-hide-sm" id="tb-bus" title="Состояние виртуальной шины ОС">CPU 12% · PKT 0</span>
-          <button type="button" class="tb-pill tb-pill-btn" id="tb-rank-btn" title="Открыть карту 10 миссий">🏆 0 XP</button>
+          <button type="button" class="tb-pill tb-pill-btn" id="tb-rank-btn" title="Открыть карту всех миссий">🏆 0 XP</button>
+          <button type="button" class="tb-pill tb-pill-btn" id="tb-theme-btn" aria-pressed="false" title="Переключить Светлую и Тёмную тему">☀️ Светлая</button>
           <button type="button" class="tb-pill tb-pill-btn" id="tb-sound-btn" aria-pressed="true" title="Включить или выключить звук">🔊</button>
           <div class="tb-clock" aria-label="Часы системы">
             <div id="tb-time">--:--</div>
@@ -224,10 +299,10 @@ function initOS() {
 
     <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
-    <!-- Нативное модальное окно <dialog> карты всех 10 миссий (Modern Web Guidance) -->
+    <!-- Нативное модальное окно <dialog> карты всех 14 миссий -->
     <dialog class="os-dialog" id="campaign-dialog" aria-labelledby="camp-dialog-title">
       <div class="dialog-head">
-        <h1 id="camp-dialog-title">🗺️ Кампания хакера: От байтика до облака (10 миссий)</h1>
+        <h1 id="camp-dialog-title">🗺️ Кампания инженера: От 1 бита до облака и ИИ (${totalM} миссий)</h1>
         <form method="dialog">
           <button class="btn btn-sm" value="close" autofocus>Закрыть</button>
         </form>
@@ -242,9 +317,23 @@ function initOS() {
     </dialog>
   `;
 
-  // Устанавливаем сгенерированные обои рабочего стола
+  // Синхронизируем обои и кнопку темы (по умолчанию — Светлая Daylight Mica)
   const osShell = document.getElementById('os-shell');
-  osShell.style.backgroundImage = `url("${WALLPAPER_DATA_URI}")`;
+  const themeBtn = document.getElementById('tb-theme-btn');
+
+  function syncThemeUi() {
+    const dark = theme.isDark();
+    osShell.style.backgroundImage = `url("${theme.getWallpaperUri()}")`;
+    themeBtn.textContent = dark ? '🌙 Тёмная' : '☀️ Светлая';
+    themeBtn.setAttribute('aria-pressed', String(dark));
+  }
+  syncThemeUi();
+  theme.subscribe(syncThemeUi);
+
+  themeBtn.addEventListener('click', () => {
+    sound.click();
+    theme.toggle();
+  });
 
   const desktopIcons = document.getElementById('desktop-icons');
   const windowsLayer = document.getElementById('windows-layer');
@@ -294,7 +383,6 @@ function initOS() {
     }
   });
 
-  // Рисуем иконки рабочего стола и меню Пуск
   function renderDesktopAndStart() {
     const nextM = osState.getNextMission();
     desktopIcons.innerHTML = '';
@@ -360,15 +448,15 @@ function initOS() {
         <div class="mentor-step-label">Миссия ${next.step} из ${total} · +${next.xp} XP</div>
         <div class="mentor-mission-name">${next.title}</div>
         <p class="mentor-mission-goal">${next.goal}</p>
-        <div style="font-size:11.5px;color:var(--text-dim)">💡 ${next.hint}</div>
+        <div style="font-size:12px;color:var(--text-dim)">💡 ${next.hint}</div>
       `;
       openBtn.hidden = false;
       openBtn.dataset.targetApp = next.appId;
     } else {
       card.innerHTML = `
-        <div class="mentor-step-label" style="color:var(--ok)">🏆 ВСЕ 10 МИССИЙ ПРОЙДЕНЫ!</div>
-        <div class="mentor-mission-name">Ты прошёл путь от 1 бита до 100 000 пользователей!</div>
-        <p class="mentor-mission-goal">Ты готов осознанно собирать и защищать свою экосистему Neuromorphia на реальном VPS.</p>
+        <div class="mentor-step-label" style="color:var(--ok)">🏆 ВСЕ ${total} МИССИЙ ПРОЙДЕНЫ!</div>
+        <div class="mentor-mission-name">Ты прошёл полный путь от 1 бита до 100 000 пользователей!</div>
+        <p class="mentor-mission-goal">Ты полностью готов собирать, защищать и масштабировать экосистему Neuromorphia на своём VPS в РФ.</p>
       `;
       openBtn.hidden = true;
     }
@@ -391,12 +479,12 @@ function initOS() {
             <strong style="margin-left:6px">${m.title}</strong>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
-            <span style="font-family:var(--font-mono);font-size:12px;color:var(--amber)">+${m.xp} XP</span>
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--amber);font-weight:700">+${m.xp} XP</span>
             <button type="button" class="btn btn-sm btn-primary" data-launch="${m.appId}">Открыть</button>
           </div>
         </div>
-        <div style="font-size:12.5px;color:var(--text-muted)">${m.goal}</div>
-        <div style="font-size:12px;color:var(--text-dim)"><strong>Суть:</strong> ${m.lesson}</div>
+        <div style="font-size:13px;color:var(--text-muted)">${m.goal}</div>
+        <div style="font-size:12.5px;color:var(--text-dim)"><strong>Суть:</strong> ${m.lesson}</div>
       `;
       item.querySelector('[data-launch]').addEventListener('click', () => {
         campaignDialog.close();
@@ -411,7 +499,7 @@ function initOS() {
     const el = document.createElement('div');
     el.className = 'os-toast';
     el.innerHTML = `
-      <div style="font-weight:700;font-size:13px;color:var(--accent)">${title}</div>
+      <div style="font-weight:700;font-size:13.5px;color:var(--accent)">${title}</div>
       <div style="font-size:12.5px;color:var(--text-main)">${text}</div>
     `;
     toastStack.appendChild(el);
@@ -422,7 +510,6 @@ function initOS() {
     }, 5200);
   }
 
-  // Обработчики виджета Наставника и панели задач
   const mentorWidget = document.getElementById('mentor-widget');
   const mwToggleBtn = document.getElementById('mw-toggle-btn');
   mwToggleBtn.addEventListener('click', () => {
@@ -437,13 +524,15 @@ function initOS() {
     if (appId) launchApp(appId);
   });
   document.getElementById('mw-open-map').addEventListener('click', openCampaignModal);
+  document.getElementById('mw-open-dict').addEventListener('click', () => launchApp('encyclopedia'));
+  document.getElementById('tb-dict-btn').addEventListener('click', () => launchApp('encyclopedia'));
   document.getElementById('sm-open-map').addEventListener('click', openCampaignModal);
   document.getElementById('tb-rank-btn').addEventListener('click', openCampaignModal);
 
   document.getElementById('camp-reset-btn').addEventListener('click', () => {
     osState.resetProgress();
     campaignDialog.close();
-    showToast('Прогресс сброшен', 'Можно пройти все 10 миссий с нуля!');
+    showToast('Прогресс сброшен', `Можно пройти все ${MISSIONS.length} миссий с нуля!`);
   });
 
   const soundBtn = document.getElementById('tb-sound-btn');
@@ -455,7 +544,6 @@ function initOS() {
     soundBtn.setAttribute('aria-pressed', String(on));
   });
 
-  // Подписки на события ядра ОС
   osState.subscribe((topic, payload) => {
     if (topic === 'mission-update') renderMentorWidget();
     if (topic === 'mission-completed' && payload) {
@@ -470,7 +558,6 @@ function initOS() {
     }
   });
 
-  // Живые часы на панели задач
   function updateClock() {
     const now = new Date();
     document.getElementById('tb-time').textContent = now.toLocaleTimeString('ru-RU', {
@@ -484,7 +571,6 @@ function initOS() {
 
   renderMentorWidget();
 
-  // Плавная быстрая загрузка ОС и авто-открытие первой лаборатории
   const bootBar = document.getElementById('boot-bar-fill');
   const bootOverlay = document.getElementById('boot-overlay');
   requestAnimationFrame(() => {
@@ -493,10 +579,9 @@ function initOS() {
   setTimeout(() => {
     bootOverlay.classList.add('is-hidden');
     setTimeout(() => bootOverlay.remove(), 380);
-    // Сразу открываем первую актуальную лабораторию, чтобы рабочий стол жил с первой секунды!
     const next = osState.getNextMission();
     launchApp(next ? next.appId : 'bitAtom');
-  }, 560);
+  }, 540);
 }
 
 initOS();
